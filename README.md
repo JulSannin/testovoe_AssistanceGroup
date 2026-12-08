@@ -36,4 +36,18 @@ SQLite создаёт файл `backend/data/contacts.sqlite` при перво�
 | `npm run preview -w frontend` | Просмотреть сборку фронтенда |
 | `npm start -w backend` | Запустить собранный сервер |
 
+## API контактов
+
+| Запрос | Успешный ответ |
+| --- | --- |
+| `GET /api/contacts` | `200`, массив контактов от новых к старым |
+| `GET /api/contacts/:id` | `200`, контакт |
+| `POST /api/contacts` | `201`, созданный контакт |
+| `PUT /api/contacts/:id` | `200`, обновлённый контакт с новой версией |
+| `DELETE /api/contacts/:id` | `204`, в том числе если контакт уже удалён |
+
+Контакт содержит `id`, `fullName`, `company`, `email`, `status`, `createdAt` и `version`. В JSON для `POST` и `PUT` передаются `fullName`, `company`, `status` и необязательный `email`. В `PUT` также передаётся исходная `version`. Если email не указан, API возвращает `email: null`.
+
+Ошибки валидации возвращаются с кодом HTTP `400` и сообщениями по полям в `fields`. `GET` и `PUT` возвращают `404` для отсутствующего контакта. При устаревшей версии `PUT` возвращает `409` и актуальный контакт в `current`.
+
 [План разработки](docs/contacts-module-plan.md)
