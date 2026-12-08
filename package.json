@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "concurrently --kill-others --names backend,frontend \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
     "build": "npm run build --workspaces",
-    "typecheck": "npm run typecheck --workspaces"
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test --workspace frontend"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

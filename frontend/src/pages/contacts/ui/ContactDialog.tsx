@@ -1,52 +1,46 @@
-import { useState } from 'react';
-import { ContactDetails, ContactRequestError, useContact } from '@/entities/contact';
-import type { Contact } from '@/entities/contact';
+import type { RefObject } from 'react';
+import { ContactDetails } from '@/entities/contact';
+import { DeleteContactButton } from '@/features/delete-contact';
 import { SaveContactForm } from '@/features/save-contact';
 import { Button, Dialog } from '@/shared/ui';
+import { useContactDialog } from '../model/useContactDialog';
 import styles from './ContactDialog.module.css';
 
 type ContactDialogProps = {
   contactId: number | null;
+  fallbackFocus: RefObject<HTMLElement | null>;
   onClose: () => void;
   onSaved: () => void;
 };
 
-export function ContactDialog({ contactId, onClose, onSaved }: ContactDialogProps) {
-  const contact = useContact(contactId);
-  const [editing, setEditing] = useState<Contact | null>(null);
-  const [openingEditor, setOpeningEditor] = useState(false);
-  const notFound = contactId === null || (contact.error instanceof ContactRequestError && contact.error.status === 404);
-
-  async function startEditing() {
-    setOpeningEditor(true);
-    try {
-      const result = await contact.refetch({ cancelRefetch: false });
-      if (result.isSuccess) setEditing(result.data);
-    } finally {
-      setOpeningEditor(false);
-    }
-  }
+export function ContactDialog({ contactId, fallbackFocus, onClose, onSaved }: ContactDialogProps) {
+  const { contactQuery, editing, openingEditor, notFound, deleting, startEditing } = useContactDialog(contactId, onClose);
 
   return (
-    <Dialog title={editing ? 'Редактирование контакта' : 'Карточка контакта'} onClose={onClose}>
+    <Dialog
+      title={editing ? 'Редактирование контакта' : 'Карточка контакта'}
+      onClose={onClose}
+      fallbackFocus={fallbackFocus}
+    >
       {editing ? (
         <SaveContactForm contact={editing} onCancel={onClose} onSaved={onSaved} />
       ) : notFound ? (
         <p className={styles.message} role="status">Контакт не найден.</p>
-      ) : contact.isPending ? (
+      ) : contactQuery.isPending ? (
         <p className={styles.message} role="status">
-          {contact.isPaused ? 'Ожидаем подключения к сети…' : 'Загружаем контакт…'}
+          {contactQuery.isPaused ? 'Ожидаем подключения к сети…' : 'Загружаем контакт…'}
         </p>
-      ) : contact.isError ? (
+      ) : contactQuery.isError ? (
         <div className={styles.feedback}>
           <p role="alert" className={styles.message}>Не удалось загрузить контакт.</p>
-          <Button disabled={contact.isFetching} onClick={() => void contact.refetch()}>Повторить</Button>
+          <Button disabled={contactQuery.isFetching} onClick={() => void contactQuery.refetch()}>Повторить</Button>
         </div>
       ) : (
         <>
-          <ContactDetails contact={contact.data} />
+          <ContactDetails contact={contactQuery.data} />
           <footer className={styles.actions}>
-            <Button variant="primary" disabled={openingEditor} onClick={() => void startEditing()}>
+            <DeleteContactButton id={contactQuery.data.id} fullName={contactQuery.data.fullName} disabled={openingEditor} />
+            <Button variant="primary" disabled={openingEditor || deleting} onClick={() => void startEditing()}>
               {openingEditor ? 'Загружаем…' : 'Редактировать'}
             </Button>
           </footer>

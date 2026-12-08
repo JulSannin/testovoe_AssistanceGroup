@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { SaveContactForm } from '@/features/save-contact';
 import { Button, Dialog } from '@/shared/ui';
 import { useContactNavigation } from '../model/contactNavigation';
@@ -11,6 +11,7 @@ export function ContactsPage() {
   const { locationKey, isContactOpen, contactId, getContactUrl, openContact, closeContact } = useContactNavigation();
   const { notice, clearNotice, showNotice } = useSavedNotice();
   const [createOpen, setCreateOpen] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {
     setCreateOpen(false);
@@ -41,11 +42,12 @@ export function ContactsPage() {
           Создать
         </Button>
       </header>
-      <ContactsList getContactUrl={getContactUrl} onOpenContact={openContact} />
+      <ContactsList searchRef={searchRef} getContactUrl={getContactUrl} onOpenContact={openContact} />
       {isContactOpen && (
         <ContactDialog
           key={locationKey}
           contactId={contactId}
+          fallbackFocus={searchRef}
           onClose={closeContact}
           onSaved={() => contactSaved(closeContact)}
         />

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { RefObject } from 'react';
 import { useContacts } from '@/entities/contact';
 import type { ContactStatus } from '@/entities/contact';
 import { getVisibleContacts } from '../model/contactsView';
@@ -8,11 +9,12 @@ import { ContactsTable } from './ContactsTable';
 import styles from './ContactsList.module.css';
 
 type ContactsListProps = {
+  searchRef: RefObject<HTMLInputElement | null>;
   getContactUrl: (id: number) => string;
   onOpenContact: (id: number) => void;
 };
 
-export function ContactsList({ getContactUrl, onOpenContact }: ContactsListProps) {
+export function ContactsList({ searchRef, getContactUrl, onOpenContact }: ContactsListProps) {
   const query = useContacts();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<ContactStatus | ''>('');
@@ -31,7 +33,7 @@ export function ContactsList({ getContactUrl, onOpenContact }: ContactsListProps
 
   return (
     <section className={styles.panel} aria-label="Список контактов">
-      <ContactsFilters search={search} status={status} onSearch={setSearch} onStatus={setStatus} />
+      <ContactsFilters search={search} searchRef={searchRef} status={status} onSearch={setSearch} onStatus={setStatus} />
 
       {query.isPending && (
         <p className={styles.message} role="status">
@@ -53,6 +55,7 @@ export function ContactsList({ getContactUrl, onOpenContact }: ContactsListProps
           onSort={sortBy}
           getContactUrl={getContactUrl}
           onOpenContact={onOpenContact}
+          focusSearch={() => searchRef.current?.focus({ preventScroll: true })}
         />
       )}
       {contacts && visibleContacts.length === 0 && (

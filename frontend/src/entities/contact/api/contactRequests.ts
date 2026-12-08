@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { contactSchema, type ContactFields } from '../model/contact';
-import { requestContactData } from './contactHttp';
+import { requestContact, requestContactData } from './contactHttp';
 
 const contactsSchema = z.array(contactSchema);
 
@@ -18,4 +18,11 @@ export function saveContact(fields: ContactFields, target: { id: number; version
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(target ? { ...fields, version: target.version } : fields),
   });
+}
+
+export async function deleteContact(id: number) {
+  const response = await requestContact(`/${id}`, { method: 'DELETE' });
+  if (response.status !== 204) {
+    throw new Error(`Unexpected delete response status ${response.status}`);
+  }
 }

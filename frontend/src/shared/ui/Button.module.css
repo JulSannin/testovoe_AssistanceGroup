@@ -28,6 +28,16 @@
   background-color: #00615d;
 }
 
+.danger {
+  border-color: #d3a29d;
+  background-color: #fff;
+  color: #8d2923;
+}
+
+.danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: #fff4f3;
+}
+
 .button:disabled {
   opacity: 0.65;
   cursor: default;

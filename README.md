@@ -32,6 +32,7 @@ SQLite создаёт файл `backend/data/contacts.sqlite` при перво�
 | `npm run dev -w frontend` | Запустить Vite |
 | `npm run dev -w backend` | Запустить Express |
 | `npm run typecheck` | Проверить типы в обоих пакетах |
+| `npm test` | Запустить автоматические тесты реестра |
 | `npm run build` | Собрать оба пакета |
 | `npm run preview -w frontend` | Просмотреть сборку фронтенда |
 | `npm start -w backend` | Запустить собранный сервер |

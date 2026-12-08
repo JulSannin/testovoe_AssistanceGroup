@@ -30,6 +30,7 @@ export function ContactsTableHeader({ sort, onSort }: ContactsTableHeaderProps) 
             </th>
           );
         })}
+        <th scope="col" className={styles.actionsCell}>Действия</th>
       </tr>
     </thead>
   );

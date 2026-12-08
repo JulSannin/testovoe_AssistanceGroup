@@ -18,13 +18,18 @@ export class ContactRequestError extends Error {
   }
 }
 
-export async function requestContactData<T>(path: string, schema: z.ZodType<T>, options: RequestInit) {
+export async function requestContact(path: string, options: RequestInit) {
   const response = await fetch(`/api/contacts${path}`, options);
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => undefined);
     throw new ContactRequestError(response.status, errorSchema.safeParse(body).data);
   }
 
+  return response;
+}
+
+export async function requestContactData<T>(path: string, schema: z.ZodType<T>, options: RequestInit) {
+  const response = await requestContact(path, options);
   const body: unknown = await response.json();
   return schema.parse(body);
 }

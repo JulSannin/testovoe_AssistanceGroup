@@ -32,12 +32,14 @@ export function useSaveContact(draftKey: string, restoredSnapshot?: string) {
     mutationKey,
     networkMode: 'always',
     mutationFn: ({ fields, target }: SaveContactCommand) => saveContact(fields, target),
-    onSuccess: (contact, { draftSnapshot }) => {
+    onSuccess: (contact, { draftSnapshot, target }) => {
       removeContactDraft(draftKey, draftSnapshot);
       const detailKey = contactDetailKey(contact.id);
-      queryClient.setQueryData<Contact>(detailKey, (cached) =>
-        cached && cached.version > contact.version ? cached : contact,
-      );
+      queryClient.setQueryData<Contact>(detailKey, (cached) => {
+        // A successful deletion clears the cached detail for this ID.
+        if (target && cached === undefined) return undefined;
+        return cached && cached.version > contact.version ? cached : contact;
+      });
       void queryClient.invalidateQueries({ queryKey: detailKey });
       void queryClient.invalidateQueries({ queryKey: contactsListKey });
     },

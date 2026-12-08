@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { contactEditDraftKey } from '@/entities/contact';
 import { contactDraftValuesSchema } from './form';
 
 const draftSchema = z.object({
@@ -10,7 +11,7 @@ const draftSchema = z.object({
 type Draft = z.infer<typeof draftSchema>;
 
 export function contactDraftKey(id?: number) {
-  return id === undefined ? 'contacts:draft:create' : `contacts:draft:edit:${id}`;
+  return id === undefined ? 'contacts:draft:create' : contactEditDraftKey(id);
 }
 
 export function readContactDraft(key: string, editing: boolean) {

@@ -1,14 +1,15 @@
 import { useId, useLayoutEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import styles from './Dialog.module.css';
 
 type DialogProps = {
   title: string;
   onClose: () => void;
+  fallbackFocus?: RefObject<HTMLElement | null>;
   children: ReactNode;
 };
 
-export function Dialog({ title, onClose, children }: DialogProps) {
+export function Dialog({ title, onClose, fallbackFocus, children }: DialogProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -22,11 +23,12 @@ export function Dialog({ title, onClose, children }: DialogProps) {
 
     return () => {
       dialog.close();
-      if (opener instanceof HTMLElement && opener.isConnected) {
-        opener.focus({ preventScroll: true });
-      }
+      const target = opener instanceof HTMLElement && opener.isConnected && opener !== document.body
+        ? opener
+        : fallbackFocus?.current;
+      target?.focus({ preventScroll: true });
     };
-  }, []);
+  }, [fallbackFocus]);
 
   return (
     <dialog
