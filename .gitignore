@@ -1,1 +1,6 @@
 /Frontend-кейс «Контакты».pdf
+
+node_modules/
+dist/
+*.tsbuildinfo
+/backend/data/
