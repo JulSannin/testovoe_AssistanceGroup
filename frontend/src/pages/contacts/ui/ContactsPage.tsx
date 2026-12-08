@@ -1,7 +1,9 @@
+import styles from './ContactsPage.module.css';
+
 export function ContactsPage() {
   return (
-    <main>
-      <h1>Реестр контактов</h1>
+    <main className={styles.page}>
+      <h1 className={styles.title}>Реестр контактов</h1>
     </main>
   );
 }
