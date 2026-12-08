@@ -1,0 +1,18 @@
+.details {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.details dt {
+  margin-bottom: 0.25rem;
+  color: #355270;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,34 @@
+.button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #aebfce;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary {
+  background-color: #fff;
+  color: #102b4c;
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: #f5f8fa;
+}
+
+.primary {
+  border-color: #007671;
+  background-color: #007671;
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  border-color: #00615d;
+  background-color: #00615d;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}

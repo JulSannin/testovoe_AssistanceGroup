@@ -4,6 +4,14 @@
   padding: clamp(1.25rem, 5vw, 4rem);
 }
 
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .title {
   margin: 0;
   padding-inline-start: 1rem;
@@ -11,4 +19,22 @@
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 750;
   line-height: 1.2;
+}
+
+.notice {
+  position: fixed;
+  z-index: 1;
+  inset: auto 1rem 1rem auto;
+  pointer-events: none;
+}
+
+.notice span {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid #9dbbb9;
+  border-radius: 0.625rem;
+  background-color: #eff8f7;
+  box-shadow: 0 0.5rem 1.5rem #102b4c1a;
+  color: #155e5a;
+  font-weight: 600;
 }

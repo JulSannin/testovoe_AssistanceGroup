@@ -1,12 +1,18 @@
 import { useState } from 'react';
-import { contactStatuses, useContacts } from '@/entities/contact';
+import { useContacts } from '@/entities/contact';
 import type { ContactStatus } from '@/entities/contact';
 import { getVisibleContacts } from '../model/contactsView';
 import type { ContactSort } from '../model/contactsView';
+import { ContactsFilters } from './ContactsFilters';
 import { ContactsTable } from './ContactsTable';
 import styles from './ContactsList.module.css';
 
-export function ContactsList() {
+type ContactsListProps = {
+  getContactUrl: (id: number) => string;
+  onOpenContact: (id: number) => void;
+};
+
+export function ContactsList({ getContactUrl, onOpenContact }: ContactsListProps) {
   const query = useContacts();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<ContactStatus | ''>('');
@@ -25,30 +31,7 @@ export function ContactsList() {
 
   return (
     <section className={styles.panel} aria-label="Список контактов">
-      <div className={styles.filters}>
-        <label className={styles.search}>
-          <span>Поиск</span>
-          <input
-            type="search"
-            placeholder="ФИО, компания или статус"
-            value={search}
-            onChange={(event) => setSearch(event.currentTarget.value)}
-          />
-        </label>
-        <label>
-          <span>Статус</span>
-          <select
-            value={status}
-            onChange={(event) => {
-              const selected = event.currentTarget.value;
-              setStatus(contactStatuses.find((option) => option === selected) ?? '');
-            }}
-          >
-            <option value="">Все статусы</option>
-            {contactStatuses.map((option) => <option key={option}>{option}</option>)}
-          </select>
-        </label>
-      </div>
+      <ContactsFilters search={search} status={status} onSearch={setSearch} onStatus={setStatus} />
 
       {query.isPending && (
         <p className={styles.message} role="status">
@@ -64,7 +47,13 @@ export function ContactsList() {
         </div>
       )}
       {contacts && (
-        <ContactsTable contacts={visibleContacts} sort={sort} onSort={sortBy} />
+        <ContactsTable
+          contacts={visibleContacts}
+          sort={sort}
+          onSort={sortBy}
+          getContactUrl={getContactUrl}
+          onOpenContact={onOpenContact}
+        />
       )}
       {contacts && visibleContacts.length === 0 && (
         <p className={styles.message} role="status">
