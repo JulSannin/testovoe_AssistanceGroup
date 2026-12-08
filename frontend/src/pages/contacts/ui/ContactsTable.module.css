@@ -1,0 +1,123 @@
+.scrollArea {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 39rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid #e1e8ef;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  position: relative;
+  box-sizing: border-box;
+  background-color: #f5f8fa;
+  color: #355270;
+}
+
+.table th:first-child {
+  width: 32%;
+}
+
+.table th:nth-child(2) {
+  width: 28%;
+}
+
+.table th:nth-child(3) {
+  width: 18%;
+}
+
+.table td {
+  color: #355270;
+}
+
+.table .name {
+  color: #102b4c;
+  font-weight: 650;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* Extend the button's hit area to the full header cell. */
+.sortButton::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.sortButton:focus-visible {
+  outline: none;
+}
+
+.sortButton:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.sortButton:hover,
+th[aria-sort] .sortButton {
+  color: #006b68;
+}
+
+.sortArrow {
+  color: #52718d;
+}
+
+th[aria-sort] .sortArrow {
+  color: inherit;
+}
+
+.table time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.newStatus {
+  background-color: #edf4ff;
+  color: #244e85;
+}
+
+.inProgressStatus {
+  background-color: #fff3dc;
+  color: #78490b;
+}
+
+.activeStatus {
+  background-color: #e1f5ef;
+  color: #006658;
+}
+
+.archivedStatus {
+  background-color: #edf1f5;
+  color: #465568;
+}

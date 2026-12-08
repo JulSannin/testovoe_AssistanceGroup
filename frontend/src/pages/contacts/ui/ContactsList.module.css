@@ -1,0 +1,79 @@
+.panel {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #dce5ed;
+  border-radius: 0.875rem;
+  overflow: hidden;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+}
+
+.filters label {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.search {
+  flex: 1 1 17rem;
+  min-width: 0;
+  max-width: 28rem;
+}
+
+.filters input,
+.filters select,
+.error button {
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid #aebfce;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  color: #102b4c;
+  font: inherit;
+}
+
+.filters input {
+  width: 100%;
+}
+
+.filters input::placeholder {
+  color: #537087;
+  font-weight: 400;
+}
+
+.filters select {
+  padding-inline-end: 1.75rem;
+  font-weight: 400;
+}
+
+.message,
+.error {
+  margin: 0;
+  padding: 1.25rem;
+  border-top: 1px solid #e1e8ef;
+  color: #355270;
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #fff5f4;
+  color: #8d2923;
+}
+
+.error p {
+  margin: 0;
+}
+
+.error button:not(:disabled) {
+  cursor: pointer;
+}
