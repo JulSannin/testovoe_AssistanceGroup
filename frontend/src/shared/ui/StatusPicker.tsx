@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useStatusPicker } from './useStatusPicker';
 import styles from './StatusPicker.module.css';
 
@@ -9,11 +10,12 @@ type StatusPickerProps<Option extends string> = {
   onChange: (value: Option) => void;
   onBlur: () => void;
   triggerRef: (element: HTMLButtonElement | null) => void;
+  optionStyles?: Readonly<Record<Option, CSSProperties>>;
   errorId?: string;
 };
 
 export function StatusPicker<Option extends string>({
-  id, labelId, options, value, onChange, onBlur, triggerRef, errorId,
+  id, labelId, options, value, onChange, onBlur, triggerRef, optionStyles, errorId,
 }: StatusPickerProps<Option>) {
   const picker = useStatusPicker(options, onChange, onBlur);
 
@@ -28,6 +30,7 @@ export function StatusPicker<Option extends string>({
         ref={(element) => { picker.button.current = element; triggerRef(element); }}
         type="button"
         className={styles.trigger}
+        style={value ? optionStyles?.[value] : undefined}
         aria-haspopup="listbox"
         aria-expanded={picker.open}
         aria-controls={picker.open ? `${id}-options` : undefined}
@@ -59,6 +62,7 @@ export function StatusPicker<Option extends string>({
                   type="button"
                   role="option"
                   tabIndex={-1}
+                  style={optionStyles?.[option]}
                   aria-selected={value === option}
                   onClick={() => picker.choose(option)}
                 >

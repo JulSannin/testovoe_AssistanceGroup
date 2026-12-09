@@ -22,6 +22,9 @@
   box-sizing: border-box;
   background-color: #f5f8fa;
   color: #355270;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  vertical-align: top;
 }
 
 .table th:first-child {
@@ -42,9 +45,12 @@
 
 .table .actionsCell {
   width: 15%;
+  cursor: default;
+}
+
+.table td.actionsCell {
   padding-inline: 0.875rem;
   font-size: 0.875rem;
-  cursor: default;
 }
 
 .table td {
@@ -62,6 +68,16 @@
 
 .table tbody tr:hover {
   background-color: #f5f8fa;
+}
+
+@media (hover: hover) {
+  .table:has(tr > :nth-child(1):hover) tr > :nth-child(1),
+  .table:has(tr > :nth-child(2):hover) tr > :nth-child(2),
+  .table:has(tr > :nth-child(3):hover) tr > :nth-child(3),
+  .table:has(tr > :nth-child(4):hover) tr > :nth-child(4),
+  .table:has(tr > :nth-child(5):hover) tr > :nth-child(5) {
+    background-color: #eaf3f8;
+  }
 }
 
 .name a {
@@ -84,8 +100,8 @@
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 0.875rem;
   text-align: inherit;
+  vertical-align: top;
   cursor: pointer;
 }
 
@@ -130,24 +146,4 @@ th[aria-sort] .sortArrow {
   font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
-}
-
-.newStatus {
-  background-color: #edf4ff;
-  color: #244e85;
-}
-
-.inProgressStatus {
-  background-color: #fff3dc;
-  color: #78490b;
-}
-
-.activeStatus {
-  background-color: #e1f5ef;
-  color: #006658;
-}
-
-.archivedStatus {
-  background-color: #edf1f5;
-  color: #465568;
 }

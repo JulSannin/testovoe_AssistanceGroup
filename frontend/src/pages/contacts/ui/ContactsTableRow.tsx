@@ -1,14 +1,7 @@
 import { useRef } from 'react';
-import { formatContactDate, type Contact, type ContactStatus } from '@/entities/contact';
+import { contactStatusColors, formatContactDate, type Contact } from '@/entities/contact';
 import { DeleteContactButton } from '@/features/delete-contact';
 import styles from './ContactsTable.module.css';
-
-const statusStyles = {
-  Новый: styles.newStatus,
-  'В работе': styles.inProgressStatus,
-  Активный: styles.activeStatus,
-  Архивный: styles.archivedStatus,
-} satisfies Record<ContactStatus, string>;
 
 type ContactsTableRowProps = {
   contact: Contact;
@@ -51,7 +44,7 @@ export function ContactsTableRow({ contact, href, onOpen, focusSearch }: Contact
       </td>
       <td>{contact.company}</td>
       <td>
-        <span className={`${styles.statusBadge} ${statusStyles[contact.status]}`}>{contact.status}</span>
+        <span className={styles.statusBadge} style={contactStatusColors[contact.status]}>{contact.status}</span>
       </td>
       <td>
         <time dateTime={contact.createdAt}>{formatContactDate(contact.createdAt)}</time>

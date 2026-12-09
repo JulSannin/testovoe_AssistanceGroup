@@ -1,6 +1,6 @@
 import { Controller } from 'react-hook-form';
 import type { FieldErrors, UseFormReturn } from 'react-hook-form';
-import { contactStatuses, type ContactFields } from '@/entities/contact';
+import { contactStatusColors, contactStatuses, type ContactFields } from '@/entities/contact';
 import { StatusPicker } from '@/shared/ui';
 import type { ContactFormValues } from '../model/form';
 import styles from './SaveContactForm.module.css';
@@ -57,6 +57,7 @@ export function ContactFormFields({ id, disabled, control, register, errors, onC
             labelId={`${id}-status-label`}
             options={contactStatuses}
             value={field.value}
+            optionStyles={contactStatusColors}
             onChange={(status) => {
               field.onChange(status);
               onChange({ status });

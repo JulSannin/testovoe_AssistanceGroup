@@ -46,6 +46,28 @@ function deferredResponse() {
   return { promise, resolve };
 }
 
+it('colors every creation status option and the selected value', async () => {
+  const user = userEvent.setup();
+  renderForm(vi.fn());
+  let trigger = screen.getByRole('button', { name: 'Статус Выберите статус' });
+  const statusColors = [
+    { status: 'Новый', backgroundColor: 'rgb(237, 244, 255)', color: 'rgb(36, 78, 133)' },
+    { status: 'В работе', backgroundColor: 'rgb(255, 243, 220)', color: 'rgb(120, 73, 11)' },
+    { status: 'Активный', backgroundColor: 'rgb(225, 245, 239)', color: 'rgb(0, 102, 88)' },
+    { status: 'Архивный', backgroundColor: 'rgb(237, 241, 245)', color: 'rgb(70, 85, 104)' },
+  ];
+
+  for (const { status, backgroundColor, color } of statusColors) {
+    await user.click(trigger);
+    const option = screen.getByRole('option', { name: status });
+    expect(getComputedStyle(option)).toMatchObject({ backgroundColor, color });
+    await user.click(option);
+
+    trigger = screen.getByRole('button', { name: `Статус ${status}` });
+    expect(getComputedStyle(trigger)).toMatchObject({ backgroundColor, color });
+  }
+});
+
 it('restores unfinished input separately for creation and each contact', async () => {
   const user = userEvent.setup();
   const forms = [
