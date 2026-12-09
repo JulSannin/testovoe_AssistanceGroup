@@ -37,6 +37,10 @@ SQLite создаёт файл `backend/data/contacts.sqlite` при перво�
 | `npm run preview -w frontend` | Просмотреть сборку фронтенда |
 | `npm start -w backend` | Запустить собранный сервер |
 
+### Просмотр сборки
+
+Сначала выполните `npm run build`. Затем в отдельных терминалах запустите `npm start -w backend` и `npm run preview -w frontend`. По умолчанию страница доступна на `http://127.0.0.1:4173/contacts`. Для работы с данными оставьте бэкенд запущенным.
+
 ## API контактов
 
 | Запрос | Успешный ответ |
